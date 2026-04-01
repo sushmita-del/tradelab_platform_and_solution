@@ -1,0 +1,970 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform — Tradelab | OMS, RMS, KYC &amp; Exchange Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:      #C91C1C;
+  --red-d:    #A01515;
+  --red-bg:   #FDF2F2;
+  --red-mid:  #F0C0C0;
+  --red-b:    rgba(201,28,28,.18);
+  --green:    #2ECC40;
+  --green-d:  #20A030;
+  --green-bg: rgba(46,204,64,.08);
+  --green-b:  rgba(46,204,64,.25);
+  --ink:      #0F0D0C;
+  --ink2:     #1C1917;
+  --off:      #F9F8F7;
+  --g50:      #F4F3F2;
+  --g100:     #ECEAE8;
+  --g200:     #D8D5D0;
+  --g400:     #9A9590;
+  --g500:     #6E6A65;
+  --g700:     #3A3632;
+  --sans:     'Plus Jakarta Sans', system-ui, sans-serif;
+  --display:  'Sora', system-ui, sans-serif;
+  --r:        8px;
+  --rl:       14px;
+  --rx:       20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:#fff;color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+/* ── NAV ─────────────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;height:64px;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--g100);display:flex;align-items:center;padding:0 48px;gap:32px}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
+.nav-logo img{height:36px;filter:invert(1) sepia(1) saturate(4) hue-rotate(315deg) brightness(.9)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--g500);text-decoration:none;padding:6px 13px;border-radius:6px;transition:.15s}
+.nav-links a:hover,.nav-links a.active{color:var(--red);background:var(--red-bg)}
+.nav-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn-ghost{font-size:13px;font-weight:600;color:var(--red);border:1.5px solid var(--red-mid);padding:7px 18px;border-radius:var(--r);text-decoration:none;transition:.15s}
+.btn-ghost:hover{background:var(--red-bg)}
+.btn-red{font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:8px 22px;border-radius:var(--r);text-decoration:none;transition:.15s}
+.btn-red:hover{background:var(--red-d);transform:translateY(-1px)}
+
+/* ── BREADCRUMB ──────────────────────────────────────────────── */
+.breadcrumb{background:var(--g50);border-bottom:1px solid var(--g100);padding:10px 48px}
+.breadcrumb span{font-size:12px;color:var(--g400)}
+.breadcrumb a{font-size:12px;color:var(--g500);text-decoration:none}
+.breadcrumb a:hover{color:var(--red)}
+
+/* ── PRODUCT NAV TABS ────────────────────────────────────────── */
+.product-nav{background:#fff;border-bottom:2px solid var(--g100);padding:0 48px;position:sticky;top:64px;z-index:100}
+.product-nav-inner{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.product-nav-inner::-webkit-scrollbar{display:none}
+.pnav-item{display:flex;align-items:center;gap:8px;padding:16px 22px;font-size:13.5px;font-weight:600;color:var(--g500);text-decoration:none;white-space:nowrap;border-bottom:2.5px solid transparent;margin-bottom:-2px;transition:.15s;cursor:pointer}
+.pnav-item:hover{color:var(--red)}
+.pnav-item.active{color:var(--red);border-bottom-color:var(--red)}
+.pnav-icon{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pnav-icon svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ── SHARED SECTION ──────────────────────────────────────────── */
+.section{padding:88px 48px}
+.section-inner{max-width:1160px;margin:0 auto}
+.section.bg-off{background:var(--off)}
+.section.bg-dark{background:var(--ink2)}
+.eyebrow{font-size:11.5px;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.eyebrow-line{width:16px;height:2px;background:var(--red);border-radius:2px}
+h1,h2{font-family:var(--display);line-height:1.12;letter-spacing:-.4px}
+h1{font-size:clamp(36px,4vw,54px);font-weight:800;color:var(--ink);margin-bottom:20px}
+h2{font-size:clamp(26px,3vw,40px);font-weight:800;color:var(--ink);margin-bottom:14px}
+h2.light{color:#fff}
+h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.lead{font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:560px;margin-bottom:48px}
+.lead.center{margin-left:auto;margin-right:auto;text-align:center}
+.italic-red{font-style:italic;color:var(--red)}
+.section-center{text-align:center}
+
+/* ── PRODUCT HERO ────────────────────────────────────────────── */
+.product-section{display:none}
+.product-section.active{display:block}
+
+.prod-hero{background:var(--off);padding:72px 48px 0;position:relative;overflow:hidden}
+.prod-hero::before{content:'';position:absolute;top:-100px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,var(--red-bg) 0%,transparent 65%);pointer-events:none}
+.prod-hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:flex-end}
+.prod-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--red-mid);border-radius:40px;padding:5px 14px 5px 8px;margin-bottom:24px;box-shadow:0 1px 6px rgba(201,28,28,.07)}
+.prod-badge-pill{background:var(--red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.prod-badge span{font-size:12px;font-weight:500;color:var(--g500)}
+.prod-hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;margin-bottom:56px}
+.prod-hero-ctas .btn-red{font-size:14px;padding:12px 26px}
+.prod-hero-ctas .btn-ghost{font-size:14px;padding:11px 22px}
+/* proof bar */
+.proof-bar{display:flex;gap:32px;padding:24px 0;border-top:1px solid var(--g100);flex-wrap:wrap}
+.proof-item{display:flex;flex-direction:column}
+.proof-val{font-family:var(--display);font-size:26px;font-weight:800;color:var(--ink)}
+.proof-val .red{color:var(--red)}
+.proof-label{font-size:11px;color:var(--g400);font-weight:500;margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+/* hero visual panel */
+.prod-hero-panel{background:#fff;border-radius:var(--rx) var(--rx) 0 0;border:1px solid var(--g100);border-bottom:none;padding:24px;box-shadow:0 -4px 32px rgba(0,0,0,.06);min-height:280px;position:relative}
+.panel-topbar{display:flex;align-items:center;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--g100);margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#FF5F57}.dot-y{background:#FEBC2E}.dot-g{background:#28C840}
+.panel-title{font-size:12px;font-weight:600;color:var(--g500);margin-left:6px}
+.panel-live{margin-left:auto;font-size:11px;font-weight:700;color:var(--green-d);background:var(--green-bg);border:1px solid var(--green-b);padding:3px 10px;border-radius:20px}
+/* dashboard rows */
+.dash-rows{display:flex;flex-direction:column;gap:8px}
+.dash-row{display:flex;align-items:center;justify-content:space-between;background:var(--g50);border-radius:8px;padding:10px 14px;border:1px solid var(--g100)}
+.dash-row-left{display:flex;align-items:center;gap:10px}
+.dash-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dash-name{font-size:13px;font-weight:600;color:var(--ink)}
+.dash-stat{font-size:12px;color:var(--g400)}
+.badge-live{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--green-bg);color:var(--green-d);border:1px solid var(--green-b)}
+.badge-active{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+.dash-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.dash-metric{background:var(--g50);border-radius:8px;padding:12px;border:1px solid var(--g100)}
+.dm-val{font-family:var(--display);font-size:18px;font-weight:800;color:var(--ink);line-height:1}
+.dm-val.red{color:var(--red)}
+.dm-val.green{color:var(--green-d)}
+.dm-label{font-size:10px;color:var(--g400);margin-top:3px}
+
+/* ── CAPABILITIES TABS ───────────────────────────────────────── */
+.cap-tabs{padding:72px 48px}
+.cap-tabs-inner{max-width:1160px;margin:0 auto}
+.tab-pill-nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:48px}
+.tab-pill{font-size:13px;font-weight:600;color:var(--g500);padding:9px 20px;border-radius:40px;border:1.5px solid var(--g100);background:#fff;cursor:pointer;transition:.15s;white-space:nowrap}
+.tab-pill:hover{border-color:var(--red-mid);color:var(--red)}
+.tab-pill.active{background:var(--red);color:#fff;border-color:var(--red)}
+.tab-panel{display:none;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.tab-panel.active{display:grid}
+.tab-text h3{font-family:var(--display);font-size:26px;font-weight:700;margin-bottom:12px;color:var(--ink)}
+.tab-text p{font-size:16px;color:var(--g500);line-height:1.75;margin-bottom:20px}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.check-list li{font-size:15px;color:var(--g700);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.check-list li::before{content:'';width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:1px;
+  background:var(--green-bg) url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='%2320A030' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center;
+  border:1.5px solid var(--green-b)}
+.tab-cta{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:700;color:var(--red);text-decoration:none;margin-top:22px;border-bottom:2px solid var(--red-mid);padding-bottom:2px;transition:.15s}
+.tab-cta:hover{border-color:var(--red)}
+.tab-cta::after{content:'→';transition:transform .2s}
+.tab-cta:hover::after{transform:translateX(4px)}
+/* tab visual */
+.tab-visual{background:var(--off);border-radius:var(--rx);padding:28px;border:1px solid var(--g100)}
+.tv-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--g100)}
+.tv-icon{width:40px;height:40px;border-radius:10px;background:var(--red-bg);border:1px solid var(--red-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tv-icon svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:2}
+.tv-title{font-size:14px;font-weight:700;color:var(--ink)}
+.tv-sub{font-size:12px;color:var(--g400);margin-top:1px}
+.prog-rows{display:flex;flex-direction:column;gap:14px}
+.prog-label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--g700);margin-bottom:6px}
+.prog-label span:last-child{color:var(--g400);font-weight:400}
+.prog-track{height:7px;background:var(--g100);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px}
+
+/* ── FEATURE GRID ────────────────────────────────────────────── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--g100);border-radius:var(--rx);overflow:hidden;border:1px solid var(--g100)}
+.feat-card{background:#fff;padding:30px 26px;border-bottom:3px solid transparent;transition:.2s;position:relative;overflow:hidden}
+.feat-card::after{content:attr(data-n);position:absolute;bottom:8px;right:12px;font-family:var(--display);font-size:48px;font-weight:800;color:rgba(201,28,28,.04);line-height:1}
+.feat-card:hover{background:var(--red-bg);border-bottom-color:var(--red)}
+.feat-icon{width:44px;height:44px;border-radius:11px;background:var(--red-bg);border:1px solid var(--red-mid);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat-icon svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.8}
+.feat-tag{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.feat-card h3{font-family:var(--display);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.feat-card p{font-size:13.5px;color:var(--g500);line-height:1.7}
+.feat-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.chip{font-size:11px;font-weight:600;color:var(--red);background:var(--red-bg);padding:3px 9px;border-radius:4px;border:1px solid var(--red-b)}
+
+/* ── PROOF / TESTIMONIAL ─────────────────────────────────────── */
+.proof-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proof-card{background:#fff;border:1px solid var(--g100);border-radius:var(--rl);padding:28px;transition:.2s}
+.proof-card:hover{border-color:var(--red-mid);box-shadow:0 6px 24px rgba(201,28,28,.07)}
+.proof-stars{display:flex;gap:3px;margin-bottom:14px}
+.star{width:14px;height:14px;background:var(--red);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.proof-q{font-size:14.5px;color:var(--g700);line-height:1.72;font-style:italic;margin-bottom:20px;flex:1}
+.proof-person{display:flex;align-items:center;gap:10px}
+.proof-av{width:40px;height:40px;border-radius:50%;background:var(--red-bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--red);border:1.5px solid var(--red-mid);flex-shrink:0}
+.proof-name{font-size:13px;font-weight:700;color:var(--ink)}
+.proof-role{font-size:11px;color:var(--g400);margin-top:1px}
+.proof-co{font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* ── ARCHITECTURE DIAGRAM ─────────────────────────────────────  */
+.arch-wrap{background:var(--g50);border:1px solid var(--g100);border-radius:var(--rx);padding:32px;overflow:hidden}
+.arch-layers{display:flex;flex-direction:column;gap:10px}
+.arch-row{display:flex;align-items:stretch;gap:10px}
+.arch-lbl{width:110px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
+.arch-lbl span{font-size:10px;font-weight:700;color:var(--g400);text-transform:uppercase;letter-spacing:.07em;text-align:right;line-height:1.4}
+.arch-nodes{flex:1;display:flex;gap:7px;flex-wrap:wrap}
+.anode{border-radius:8px;padding:8px 12px;border:1px solid;flex:1;min-width:70px;text-align:center;cursor:default;transition:.15s}
+.anode:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.anode-title{font-size:11px;font-weight:700;line-height:1.2}
+.anode-sub{font-size:9px;margin-top:2px;opacity:.65;line-height:1.2}
+.n-fe{background:#EBF5FF;border-color:#BAD8F5;color:#0C447C}
+.n-gw{background:#FFF8E7;border-color:#F9D77A;color:#7D5A00}
+.n-core{background:var(--red-bg);border-color:var(--red-mid);color:#7A0E0E}
+.n-data{background:#EAF3DE;border-color:#A8D5A8;color:#1A5726}
+.n-exch{background:#F5EEF8;border-color:#D2B4DE;color:#6C3483}
+.n-infra{background:var(--g50);border-color:var(--g200);color:var(--g700)}
+.arch-legend{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap;padding-left:120px}
+.arch-leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--g500)}
+.arch-leg-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+
+/* ── TECH STRIP ──────────────────────────────────────────────── */
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.tech-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--rl);padding:22px;transition:.15s}
+.tech-card:hover{border-color:var(--red-b)}
+.tech-cat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.tech-name{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;margin-bottom:7px}
+.tech-desc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6;margin-bottom:14px}
+.tech-chips{display:flex;flex-wrap:wrap;gap:4px}
+.tech-chip{font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.08)}
+.perf-strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:36px;background:rgba(201,28,28,.08);border:1px solid rgba(201,28,28,.15);border-radius:var(--rl);padding:18px 24px}
+.ps-item{text-align:center}
+.ps-val{font-family:var(--display);font-size:20px;font-weight:700;color:var(--red);filter:brightness(1.4)}
+.ps-label{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── CTA SECTION ─────────────────────────────────────────────── */
+.cta-section{background:linear-gradient(140deg,#0D0200,#280808 50%,#0D0200);padding:88px 48px;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;top:-100px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,28,28,.12),transparent 60%);pointer-events:none}
+.cta-inner{max-width:760px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.cta-inner h2{color:#fff;margin-bottom:14px}
+.cta-inner p{font-size:17px;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:36px}
+.cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-buttons .btn-red{font-size:15px;padding:14px 32px}
+.btn-outline-light{font-size:15px;font-weight:600;color:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.18);padding:13px 24px;border-radius:var(--r);text-decoration:none;transition:.15s}
+.btn-outline-light:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.trust-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.trust-chip{font-size:12px;font-weight:600;color:rgba(255,255,255,.4);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:5px 14px;border-radius:40px}
+
+/* ── STICKY BOTTOM CTA ───────────────────────────────────────── */
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(201,28,28,.97);backdrop-filter:blur(10px);padding:12px 48px;display:none;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12)}
+.sticky-cta p{font-size:14px;color:rgba(255,255,255,.8)}
+.sticky-cta p strong{color:#fff}
+.sticky-actions{display:flex;gap:8px}
+.sb-w{background:#fff;color:var(--red);font-size:13px;font-weight:700;padding:9px 22px;border-radius:var(--r);border:none;cursor:pointer}
+.sb-g{background:transparent;color:rgba(255,255,255,.7);font-size:13px;font-weight:600;padding:9px 16px;border-radius:var(--r);border:1px solid rgba(255,255,255,.22);cursor:pointer}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+footer{background:var(--ink2);padding:48px 48px 24px}
+.footer-inner{max-width:1160px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-logo img{height:30px;filter:invert(1) sepia(1) saturate(3) hue-rotate(315deg) brightness(1.1);margin-bottom:10px;display:block}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.3);line-height:1.7}
+.footer-col h4{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.22);margin-bottom:12px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col li a{font-size:13.5px;color:rgba(255,255,255,.4);text-decoration:none;transition:.15s}
+.footer-col li a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.18)}
+.f-certs{display:flex;gap:6px}
+.fcert{font-size:10px;color:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.08);padding:3px 8px;border-radius:3px}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media(max-width:960px){
+  .prod-hero-inner,.tab-panel{grid-template-columns:1fr;gap:36px}
+  .feat-grid,.tech-grid,.proof-card-grid{grid-template-columns:1fr 1fr}
+  nav,.breadcrumb,.product-nav,.section,.prod-hero,.cap-tabs,.cta-section,.footer{padding-left:20px;padding-right:20px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .sticky-cta{padding:12px 20px}
+}
+@media(max-width:580px){
+  .feat-grid,.tech-grid,.proof-card-grid{grid-template-columns:1fr}
+  .dash-metrics{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="/mnt/user-data/uploads/logo-01.png" alt="Tradelab">
+  </a>
+  <div class="nav-links">
+    <a href="#">Platform</a>
+    <a href="#">Solutions</a>
+    <a href="#">Clients</a>
+    <a href="#">Company</a>
+    <a href="#">Resources</a>
+  </div>
+  <div class="nav-r">
+    <a href="mailto:info@tradelab.in" class="btn-ghost">Talk to Sales</a>
+    <a href="#demo" class="btn-red">Get a Demo →</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span> / </span>
+  <span>Platform</span>
+</div>
+
+<!-- PRODUCT NAV TABS -->
+<div class="product-nav">
+  <div class="product-nav-inner">
+    <a class="pnav-item" onclick="switchProduct('oms',this)">
+      <div class="pnav-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+      OMS &amp; Risk Management
+    </a>
+    <a class="pnav-item active" onclick="switchProduct('trading',this)">
+      <div class="pnav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+      Trading Platform
+    </a>
+    <a class="pnav-item" onclick="switchProduct('kyc',this)">
+      <div class="pnav-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+      KYC &amp; Onboarding
+    </a>
+    <a class="pnav-item" onclick="switchProduct('exchange',this)">
+      <div class="pnav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+      Exchange Infrastructure
+    </a>
+    <a class="pnav-item" onclick="switchProduct('cloud',this)">
+      <div class="pnav-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg></div>
+      Cloud Services
+    </a>
+    <a class="pnav-item" onclick="switchProduct('api',this)">
+      <div class="pnav-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></div>
+      API &amp; Integrations
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════ OMS & RISK MANAGEMENT ═══════════════════ -->
+<div id="prod-oms" class="product-section">
+
+  <!-- HERO -->
+  <div class="prod-hero">
+    <div class="prod-hero-inner">
+      <div>
+        <div class="prod-badge"><span class="prod-badge-pill">OMS</span><span>Order Management &amp; Risk</span></div>
+        <h1>Process 1,000+ orders per second.<br><span class="italic-red">Never miss a risk limit.</span></h1>
+        <p style="font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:480px">A real-time order management and risk engine built for Indian capital markets. Handles NSE, BSE and MCX simultaneously, with pre-trade and post-trade validation at every layer.</p>
+        <div class="prod-hero-ctas">
+          <a href="#demo" class="btn-red">See the OMS in action →</a>
+          <a href="mailto:info@tradelab.in" class="btn-ghost">Talk to an engineer</a>
+        </div>
+        <div class="proof-bar">
+          <div class="proof-item"><div class="proof-val"><span class="red">1,000+</span></div><div class="proof-label">Orders / second</div></div>
+          <div class="proof-item"><div class="proof-val">&lt;2ms</div><div class="proof-label">Order latency</div></div>
+          <div class="proof-item"><div class="proof-val">99.9<span class="red">%</span></div><div class="proof-label">Uptime SLA</div></div>
+          <div class="proof-item"><div class="proof-val">NSE · BSE · MCX</div><div class="proof-label">Simultaneous</div></div>
+        </div>
+      </div>
+      <div class="prod-hero-panel">
+        <div class="panel-topbar">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="panel-title">Tradelab OMS — Live Dashboard</span>
+          <span class="panel-live">● Live</span>
+        </div>
+        <div class="dash-metrics">
+          <div class="dash-metric"><div class="dm-val red">1,024</div><div class="dm-label">Orders/sec</div></div>
+          <div class="dash-metric"><div class="dm-val" style="color:#E67E00">1.8ms</div><div class="dm-label">Avg latency</div></div>
+          <div class="dash-metric"><div class="dm-val green">0</div><div class="dm-label">Risk breaches</div></div>
+          <div class="dash-metric"><div class="dm-val">3</div><div class="dm-label">Exchanges live</div></div>
+        </div>
+        <div class="dash-rows">
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--red)"></div><div class="dash-name">NSE Adapter</div></div><div class="dash-stat">423 orders/sec</div><div class="badge-live">Live</div></div>
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#E67E00"></div><div class="dash-name">BSE Adapter</div></div><div class="dash-stat">389 orders/sec</div><div class="badge-live">Live</div></div>
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#8B5CF6"></div><div class="dash-name">MCX Adapter</div></div><div class="dash-stat">212 orders/sec</div><div class="badge-live">Live</div></div>
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">Risk Engine (RMS)</div></div><div class="dash-stat">Real-time M2M</div><div class="badge-active">Active</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPABILITIES TABS -->
+  <div class="cap-tabs">
+    <div class="cap-tabs-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Capabilities</div>
+      <h2>Everything your OMS &amp; RMS needs to run</h2>
+      <p class="lead">From pre-trade risk checks to EOD file sharing — every workflow covered out of the box.</p>
+      <div class="tab-pill-nav">
+        <button class="tab-pill active" onclick="switchTab('oms','order',this)">Order Management</button>
+        <button class="tab-pill" onclick="switchTab('oms','risk',this)">Risk Management</button>
+        <button class="tab-pill" onclick="switchTab('oms','surveillance',this)">Surveillance</button>
+        <button class="tab-pill" onclick="switchTab('oms','bod',this)">BOD / EOD</button>
+      </div>
+
+      <div id="oms-order" class="tab-panel active">
+        <div class="tab-text">
+          <h3>High-throughput order processing built for Indian markets</h3>
+          <p>Handles NSE, BSE and MCX simultaneously. Every order goes through pre-trade risk validation before it reaches the exchange adapter. FIX protocol compatible with exchange co-location.</p>
+          <ul class="check-list">
+            <li>1,000+ orders/sec — verified in live production</li>
+            <li>Pre-trade checks: margin, exposure, quantity, fat-finger</li>
+            <li>Multi-OMS orchestrator — manage multiple OMS flows</li>
+            <li>Modify / cancel handling with state management</li>
+            <li>FIX 4.2/4.4 protocol for exchange connectivity</li>
+            <li>Stateless REST API — horizontally scalable</li>
+          </ul>
+          <a href="#demo" class="tab-cta">Book a live OMS demo</a>
+        </div>
+        <div class="tab-visual">
+          <div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div><div><div class="tv-title">OMS throughput snapshot</div><div class="tv-sub">HDFC Sky deployment</div></div></div>
+          <div class="prog-rows">
+            <div><div class="prog-label"><span>Order throughput</span><span>1,024/sec</span></div><div class="prog-track"><div class="prog-fill" style="width: 85%; background: var(--red); transition: width 0.7s;"></div></div></div>
+            <div><div class="prog-label"><span>Pre-trade validation</span><span>&lt;0.5ms</span></div><div class="prog-track"><div class="prog-fill" style="width: 99%; background: var(--green-d); transition: width 0.7s;"></div></div></div>
+            <div><div class="prog-label"><span>Exchange connectivity</span><span>NSE+BSE+MCX</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: rgb(230, 126, 0); transition: width 0.7s;"></div></div></div>
+            <div><div class="prog-label"><span>System uptime</span><span>99.9%</span></div><div class="prog-track"><div class="prog-fill" style="width: 99%; background: var(--red); transition: width 0.7s;"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="oms-risk" class="tab-panel">
+        <div class="tab-text">
+          <h3>Real-time risk management — no database lag</h3>
+          <p>In-memory computation engine for instant risk calculations. Dynamic margin logic, auto square-off scheduler, and M2M alert notifications. Deployable as an independent microservice.</p>
+          <ul class="check-list">
+            <li>In-memory RMS — zero database lag on risk checks</li>
+            <li>Dynamic margin: VAR, Max of VAR, or client-specific</li>
+            <li>Risk templates — group-level rule assignment</li>
+            <li>Auto square-off at configurable time (e.g. 15:20)</li>
+            <li>M2M alerts — automated email + SMS on threshold breach</li>
+            <li>RMS Block — global, login-level, or template-level blocks</li>
+          </ul>
+          <a href="#demo" class="tab-cta">See RMS in action</a>
+        </div>
+        <div class="tab-visual">
+          <div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><div class="tv-title">Risk engine performance</div><div class="tv-sub">In-memory, real-time</div></div></div>
+          <div class="prog-rows">
+            <div><div class="prog-label"><span>Risk calculation speed</span><span>In-memory</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--green-d)"></div></div></div>
+            <div><div class="prog-label"><span>Margin templates active</span><span>Dynamic VAR</span></div><div class="prog-track"><div class="prog-fill" style="width:90%;background:var(--red)"></div></div></div>
+            <div><div class="prog-label"><span>Auto square-off</span><span>Zero manual</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:#E67E00"></div></div></div>
+            <div><div class="prog-label"><span>Alert delivery</span><span>&lt;1 sec</span></div><div class="prog-track"><div class="prog-fill" style="width:98%;background:var(--red)"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="oms-surveillance" class="tab-panel">
+        <div class="tab-text">
+          <h3>Real-time surveillance and NLV reporting</h3>
+          <p>Continuous M2M monitoring across all client positions. Instant notifications when thresholds are breached. Comprehensive NLV reports with segment-wise margin breakdown.</p>
+          <ul class="check-list">
+            <li>Continuous M2M position monitoring</li>
+            <li>Instant threshold breach alerts to RMS and client</li>
+            <li>Segment-wise margin utilisation view</li>
+            <li>Realised P&amp;L, unrealised P&amp;L, used and available margin</li>
+            <li>NLV reports with custom filter options</li>
+            <li>Complete audit trail — every action logged</li>
+          </ul>
+          <a href="#demo" class="tab-cta">See surveillance demo</a>
+        </div>
+        <div class="tab-visual">
+          <div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div><div><div class="tv-title">Surveillance coverage</div><div class="tv-sub">All segments, real-time</div></div></div>
+          <div class="prog-rows">
+            <div><div class="prog-label"><span>M2M monitoring</span><span>Continuous</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--red)"></div></div></div>
+            <div><div class="prog-label"><span>Alert latency</span><span>&lt;1 sec</span></div><div class="prog-track"><div class="prog-fill" style="width:99%;background:var(--green-d)"></div></div></div>
+            <div><div class="prog-label"><span>Segment coverage</span><span>NSE+BSE+MCX</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:#E67E00"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="oms-bod" class="tab-panel">
+        <div class="tab-text">
+          <h3>BOD / EOD automation — single-click operations</h3>
+          <p>Flexible beginning-of-day and end-of-day operations with full transparency. Single-click upload for all BOD files. Automated EOD trade file sharing and settlement processing.</p>
+          <ul class="check-list">
+            <li>Manual BOD — upload Master, Position, Holding, Ledger files</li>
+            <li>Automated BOD — single-click upload from predefined location</li>
+            <li>Real-time validation window with record counts per file</li>
+            <li>EOD equity: NSE/BSE trade files, pledge/EDIS, pay-in/payout</li>
+            <li>EOD commodity: MCX trade file after 11:55 PM</li>
+            <li>Download facility for any required EOD file</li>
+          </ul>
+          <a href="#demo" class="tab-cta">See BOD/EOD workflow</a>
+        </div>
+        <div class="tab-visual">
+          <div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div><div><div class="tv-title">EOD processing schedule</div><div class="tv-sub">Equity + commodity</div></div></div>
+          <div class="prog-rows">
+            <div><div class="prog-label"><span>Equity EOD (after 4PM)</span><span>NSE + BSE</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--red)"></div></div></div>
+            <div><div class="prog-label"><span>Commodity EOD (11:55PM)</span><span>MCX</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:#E67E00"></div></div></div>
+            <div><div class="prog-label"><span>BOD single-click upload</span><span>Zero errors</span></div><div class="prog-track"><div class="prog-fill" style="width:99%;background:var(--green-d)"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROOF -->
+  <div class="section bg-off">
+    <div class="section-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Client proof</div>
+      <h2>Used by India's largest brokers and banks</h2>
+      <p class="lead">Live production deployments — not pilots.</p>
+      <div class="proof-card-grid">
+        <div class="proof-card" style="display:flex;flex-direction:column">
+          <div class="proof-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="proof-q">"The stock broking platform developed by Tradelab is very good. Delivered in a timely manner with a very high degree of accountability."</p>
+          <div class="proof-person"><div class="proof-av">HB</div><div><div class="proof-name">Harish Balasubramanian</div><div class="proof-role">SVP, Head of Engineering</div><div class="proof-co">HDFC Securities</div></div></div>
+        </div>
+        <div class="proof-card" style="display:flex;flex-direction:column">
+          <div class="proof-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="proof-q">"A technology team that can not only execute your ideas but also make them much better."</p>
+          <div class="proof-person"><div class="proof-av">NK</div><div><div class="proof-name">Nithin Kamath</div><div class="proof-role">Founder &amp; CEO</div><div class="proof-co">Zerodha</div></div></div>
+        </div>
+        <div class="proof-card" style="display:flex;flex-direction:column">
+          <div class="proof-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="proof-q">"Tradelab has been a perfect partner for our trading platforms. Highly competent and quite prompt in getting things done."</p>
+          <div class="proof-person"><div class="proof-av">TS</div><div><div class="proof-name">Taranjeet Singh</div><div class="proof-role">VP, IT</div><div class="proof-co">MasterTrust</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE GRID -->
+  <div class="section">
+    <div class="section-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div>All features</div>
+      <h2>Everything included. <span class="italic-red">Nothing extra to build.</span></h2>
+      <p class="lead">Every capability your OMS and RMS needs — pre-built, tested and deployed.</p>
+      <div class="feat-grid">
+        <div class="feat-card" data-n="01"><div class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div><div class="feat-tag">Order Engine</div><h3>High-throughput OMS</h3><p>1,000+ orders/sec across NSE, BSE and MCX simultaneously. FIX protocol. Golang co-routines.</p><div class="feat-chips"><span class="chip">Golang</span><span class="chip">FIX API</span><span class="chip">1K+ TPS</span></div></div>
+        <div class="feat-card" data-n="02"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div class="feat-tag">Risk Engine</div><h3>In-memory RMS</h3><p>Zero-lag risk computation. Dynamic margin, auto square-off, real-time M2M monitoring.</p><div class="feat-chips"><span class="chip">In-memory</span><span class="chip">Real-time</span><span class="chip">Auto SQ</span></div></div>
+        <div class="feat-card" data-n="03"><div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect></svg></div><div class="feat-tag">Architecture</div><h3>Multi-OMS Orchestrator</h3><p>Middleware to connect and manage multiple order management flows in a single unified system.</p><div class="feat-chips"><span class="chip">Middleware</span><span class="chip">Multi-flow</span></div></div>
+        <div class="feat-card" data-n="04"><div class="feat-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><div class="feat-tag">Fund Management</div><h3>Pay-in &amp; Pay-out</h3><p>Real-time fund monitoring. Two-batch payout processing. Instant margin reflection.</p><div class="feat-chips"><span class="chip">Real-time</span><span class="chip">2 batches</span></div></div>
+        <div class="feat-card" data-n="05"><div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div><div class="feat-tag">Surveillance</div><h3>M2M Alert Notifications</h3><p>Continuous monitoring with automated email and SMS alerts when thresholds are breached.</p><div class="feat-chips"><span class="chip">Auto alerts</span><span class="chip">SMS+email</span></div></div>
+        <div class="feat-card" data-n="06"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div><div class="feat-tag">Operations</div><h3>BOD / EOD Automation</h3><p>Single-click BOD upload. Automated EOD trade file sharing for equity and commodity segments.</p><div class="feat-chips"><span class="chip">Single-click</span><span class="chip">Automated</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="section bg-off">
+    <div class="section-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Architecture</div>
+      <h2>From exchange adapter to client screen. <span class="italic-red">Every layer.</span></h2>
+      <p class="lead">The complete request path — from exchange multicast feed to order confirmation in under 20ms.</p>
+      <div class="arch-wrap">
+        <div class="arch-layers">
+          <div class="arch-row">
+            <div class="arch-lbl"><span>Client<br>Channels</span></div>
+            <div class="arch-nodes">
+              <div class="anode n-fe"><div class="anode-title">Web Terminal</div><div class="anode-sub">React JS</div></div>
+              <div class="anode n-fe"><div class="anode-title">Mobile App</div><div class="anode-sub">Flutter</div></div>
+              <div class="anode n-fe"><div class="anode-title">EXE Terminal</div><div class="anode-sub">Dealer/Branch</div></div>
+              <div class="anode n-fe"><div class="anode-title">Web API</div><div class="anode-sub">Algo/Third-party</div></div>
+            </div>
+          </div>
+          <div class="arch-row">
+            <div class="arch-lbl"><span>Security<br>Layer</span></div>
+            <div class="arch-nodes">
+              <div class="anode n-gw" style="flex:2"><div class="anode-title">AWS WAF + Load Balancer (3 AZ)</div><div class="anode-sub">Mumbai · AZ-1, AZ-2, AZ-3</div></div>
+              <div class="anode n-gw" style="flex:1.5"><div class="anode-title">API Gateway Cluster</div><div class="anode-sub">OAuth 2.0 · Rate limiting</div></div>
+              <div class="anode n-gw"><div class="anode-title">Auth Service</div><div class="anode-sub">MFA · RBAC</div></div>
+            </div>
+          </div>
+          <div class="arch-row">
+            <div class="arch-lbl"><span>Core<br>Services</span></div>
+            <div class="arch-nodes">
+              <div class="anode n-core" style="flex:1.5"><div class="anode-title">OMS Cluster (Golang)</div><div class="anode-sub">Co-routines · Redis shared memory</div></div>
+              <div class="anode n-core" style="flex:1.5"><div class="anode-title">RMS — Risk Keeper</div><div class="anode-sub">In-memory · Real-time M2M</div></div>
+              <div class="anode n-core"><div class="anode-title">Primus CMS</div><div class="anode-sub">Client management</div></div>
+              <div class="anode n-core"><div class="anode-title">Octopus WS</div><div class="anode-sub">Real-time feeds</div></div>
+            </div>
+          </div>
+          <div class="arch-row">
+            <div class="arch-lbl"><span>Data &amp;<br>Messaging</span></div>
+            <div class="arch-nodes">
+              <div class="anode n-data" style="flex:1.5"><div class="anode-title">Feed Parser (C++)</div><div class="anode-sub">Zero-allocation · Multicast</div></div>
+              <div class="anode n-data"><div class="anode-title">RabbitMQ</div><div class="anode-sub">Message bus</div></div>
+              <div class="anode n-data"><div class="anode-title">PostgreSQL + Redis</div><div class="anode-sub">Master + 2 Standby</div></div>
+              <div class="anode n-data"><div class="anode-title">ELK + S3</div><div class="anode-sub">Logs + archive</div></div>
+            </div>
+          </div>
+          <div class="arch-row">
+            <div class="arch-lbl"><span>Exchange<br>Connect</span></div>
+            <div class="arch-nodes">
+              <div class="anode n-exch"><div class="anode-title">NSE Adapter</div><div class="anode-sub">P2P Lease Line</div></div>
+              <div class="anode n-exch"><div class="anode-title">BSE Adapter</div><div class="anode-sub">P2P Lease Line</div></div>
+              <div class="anode n-exch"><div class="anode-title">MCX Adapter</div><div class="anode-sub">P2P Lease Line</div></div>
+              <div class="anode n-exch"><div class="anode-title">NSDL/CDSL</div><div class="anode-sub">ePledge · EDIS</div></div>
+              <div class="anode n-exch"><div class="anode-title">Back Office</div><div class="anode-sub">AWS Direct Connect</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-legend">
+          <div class="arch-leg"><div class="arch-leg-dot" style="background:#BAD8F5;border:1px solid #BAD8F5"></div>Client</div>
+          <div class="arch-leg"><div class="arch-leg-dot" style="background:#F9D77A"></div>Security</div>
+          <div class="arch-leg"><div class="arch-leg-dot" style="background:var(--red-mid)"></div>OMS/RMS Core</div>
+          <div class="arch-leg"><div class="arch-leg-dot" style="background:#A8D5A8"></div>Data</div>
+          <div class="arch-leg"><div class="arch-leg-dot" style="background:#D2B4DE"></div>Exchange</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH STACK DARK -->
+  <div class="section bg-dark">
+    <div class="section-inner">
+      <div class="eyebrow" style="color:rgba(201,28,28,.85)"><div class="eyebrow-line"></div>Technology</div>
+      <h2 class="light">Built for speed. <span class="italic-red">Proven at scale.</span></h2>
+      <p class="lead" style="color:rgba(255,255,255,.4)">Purpose-built technology choices — every decision optimised for trading workloads.</p>
+      <div class="tech-grid">
+        <div class="tech-card"><div class="tech-cat" style="color:rgba(201,28,28,.8)">Core Backend</div><div class="tech-name">Golang</div><div class="tech-desc">OMS engine. Goroutines for superior concurrency. Stateless REST for horizontal scaling.</div><div class="tech-chips"><span class="tech-chip">Goroutines</span><span class="tech-chip">Horizontal scaling</span><span class="tech-chip">Shared memory</span></div></div>
+        <div class="tech-card"><div class="tech-cat" style="color:rgba(255,165,0,.8)">Low Latency</div><div class="tech-name">C++</div><div class="tech-desc">Feed parsing and packet distribution. Zero allocation where every microsecond counts.</div><div class="tech-chips"><span class="tech-chip">Zero allocation</span><span class="tech-chip">Feed parsing</span><span class="tech-chip">Multicast</span></div></div>
+        <div class="tech-card"><div class="tech-cat" style="color:rgba(100,180,255,.8)">Deployment</div><div class="tech-name">Kubernetes</div><div class="tech-desc">AWS EKS across 3 Availability Zones. Auto-scaling. Zero-downtime deployments.</div><div class="tech-chips"><span class="tech-chip">AWS EKS</span><span class="tech-chip">3-AZ HA</span><span class="tech-chip">Auto-scaling</span></div></div>
+      </div>
+      <div class="perf-strip">
+        <div class="ps-item"><div class="ps-val">1,000+</div><div class="ps-label">Orders / second</div></div>
+        <div class="ps-item"><div class="ps-val">&lt;2ms</div><div class="ps-label">Order latency</div></div>
+        <div class="ps-item"><div class="ps-val">70+</div><div class="ps-label">Microservices</div></div>
+        <div class="ps-item"><div class="ps-val">99.9%+</div><div class="ps-label">Uptime SLA</div></div>
+        <div class="ps-item"><div class="ps-val">ISO 27001</div><div class="ps-label">Certified</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end prod-oms -->
+
+<!-- ═══ TRADING PLATFORM ═══ -->
+<div id="prod-trading" class="product-section active">
+  <div class="prod-hero">
+    <div class="prod-hero-inner">
+      <div>
+        <div class="prod-badge"><span class="prod-badge-pill">Trading UI</span><span>Web · Mobile · EXE</span></div>
+        <h1>A fully-featured trading platform.<br><span class="italic-red">White-label ready. Live in weeks.</span></h1>
+        <p style="font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:480px">Flutter mobile, React JS web, and EXE dealer terminal. Your brand, your domain. Equity, F&amp;O, commodity and currency on day one.</p>
+        <div class="prod-hero-ctas"><a href="#demo" class="btn-red">See a platform demo →</a><a href="mailto:info@tradelab.in" class="btn-ghost">Talk to the team</a></div>
+        <div class="proof-bar">
+          <div class="proof-item"><div class="proof-val"><span class="red">15x</span></div><div class="proof-label">AliceBlue user growth</div></div>
+          <div class="proof-item"><div class="proof-val">6 <span style="font-size:18px;color:var(--g400)">weeks</span></div><div class="proof-label">Time to go live</div></div>
+          <div class="proof-item"><div class="proof-val">iOS · Android · Win</div><div class="proof-label">All platforms</div></div>
+        </div>
+      </div>
+      <div class="prod-hero-panel">
+        <div class="panel-topbar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="panel-title">Trading Platform — Live</span><span class="panel-live">● Live</span></div>
+        <div class="dash-metrics">
+          <div class="dash-metric"><div class="dm-val red">75K+</div><div class="dm-label">Monthly users</div></div>
+          <div class="dash-metric"><div class="dm-val" style="color:#E67E00">65%</div><div class="dm-label">On mobile</div></div>
+          <div class="dash-metric"><div class="dm-val green">8+</div><div class="dm-label">Yrs stable</div></div>
+          <div class="dash-metric"><div class="dm-val">4</div><div class="dm-label">Clients live</div></div>
+        </div>
+        <div class="dash-rows">
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--red)"></div><div class="dash-name">Flutter Mobile App</div></div><div class="dash-stat">iOS + Android + Win</div><div class="badge-live">Live</div></div>
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#185FA5"></div><div class="dash-name">React JS Web Terminal</div></div><div class="dash-stat">All segments</div><div class="badge-live">Live</div></div>
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#8B5CF6"></div><div class="dash-name">EXE Dealer Terminal</div></div><div class="dash-stat">Multi-screen</div><div class="badge-live">Live</div></div>
+          <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">White-label</div></div><div class="dash-stat">Your brand · Your domain</div><div class="badge-active">Active</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cap-tabs">
+    <div class="cap-tabs-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Capabilities</div>
+      <h2>One codebase. Every device. Every segment.</h2>
+      <p class="lead">The same stack that powers Zerodha Pi, HDFC Sky, AliceBlue and Stocko/InCred.</p>
+      <div class="tab-pill-nav">
+        <button class="tab-pill" onclick="switchTab('trading','mobile',this)">Mobile App</button>
+        <button class="tab-pill active" onclick="switchTab('trading','web',this)">Web Terminal</button>
+        <button class="tab-pill" onclick="switchTab('trading','dealer',this)">Dealer / EXE</button>
+        <button class="tab-pill" onclick="switchTab('trading','orders',this)">Order Types</button>
+      </div>
+      <div id="trading-mobile" class="tab-panel">
+        <div class="tab-text"><h3>Native mobile trading — Flutter, one codebase</h3><p>Single Flutter codebase runs natively on iOS, Android and Windows. Real-time tick-by-tick data, full order management, charts, screeners and mutual funds in one app.</p>
+        <ul class="check-list"><li>iOS, Android, Windows — one codebase</li><li>Real-time watchlist with tick-by-tick updates</li><li>Full order management: place, modify, cancel</li><li>Integrated charts with 100+ indicators</li><li>Mutual funds, ETF, IPO in the same flow</li><li>Push notifications via Google FCM</li></ul>
+        <a href="#demo" class="tab-cta">See mobile demo</a></div>
+        <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div><div><div class="tv-title">Flutter mobile performance</div><div class="tv-sub">AliceBlue deployment</div></div></div>
+        <div class="prog-rows">
+          <div><div class="prog-label"><span>Monthly active users</span><span>75K+</span></div><div class="prog-track"><div class="prog-fill" style="width: 90%; background: var(--red); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>Mobile user share</span><span>65%</span></div><div class="prog-track"><div class="prog-fill" style="width: 65%; background: var(--green-d); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>Platform stability</span><span>8+ years</span></div><div class="prog-track"><div class="prog-fill" style="width: 99%; background: rgb(230, 126, 0); transition: width 0.7s;"></div></div></div>
+        </div></div>
+      </div>
+      <div id="trading-web" class="tab-panel active">
+        <div class="tab-text"><h3>Lightweight React JS web terminal</h3><p>Virtual DOM ensures real-time data renders without full-page reloads. Responsive design for all screen sizes. Integrated Piserver charts, screeners and portfolio management.</p>
+        <ul class="check-list"><li>React JS — Virtual DOM, real-time rendering</li><li>Cloudfront/Nginx delivery for fast load times</li><li>Multi-exchange, multi-segment support</li><li>Piserver charts — 100+ indicators, drawing tools</li><li>Customisable multi-watchlist</li><li>Portfolio, P&amp;L and fund management</li></ul>
+        <a href="#demo" class="tab-cta">See web terminal demo</a></div>
+        <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div><div><div class="tv-title">Web terminal features</div><div class="tv-sub">HDFC Sky deployment</div></div></div>
+        <div class="prog-rows">
+          <div><div class="prog-label"><span>Render performance</span><span>Virtual DOM</span></div><div class="prog-track"><div class="prog-fill" style="width: 98%; background: var(--red); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>Segment coverage</span><span>All 4 segments</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: var(--green-d); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>Chart indicators</span><span>100+</span></div><div class="prog-track"><div class="prog-fill" style="width: 95%; background: rgb(230, 126, 0); transition: width 0.7s;"></div></div></div>
+        </div></div>
+      </div>
+      <div id="trading-dealer" class="tab-panel">
+        <div class="tab-text"><h3>High-performance EXE dealer terminal</h3><p>Built for dealers and branch users. Keyboard shortcuts for rapid order entry, multi-screen support, and dealer-assisted trading mode to place orders on behalf of clients.</p>
+        <ul class="check-list"><li>High-performance executable for dealers</li><li>Keyboard shortcuts for rapid order entry</li><li>Multi-screen support for dealer desks</li><li>Dealer-assist mode — trade on client behalf</li><li>Branch-level client management</li><li>Rated best EXE client in India (2015–2016)</li></ul>
+        <a href="#demo" class="tab-cta">See dealer terminal demo</a></div>
+        <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><polyline points="8 21 12 17 16 21"></polyline></svg></div><div><div class="tv-title">EXE terminal track record</div><div class="tv-sub">Zerodha Pi 2015–2016</div></div></div>
+        <div class="prog-rows">
+          <div><div class="prog-label"><span>Market recognition</span><span>Best EXE 2015–16</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: var(--red); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>User growth (Zerodha)</span><span>1K → Lakhs</span></div><div class="prog-track"><div class="prog-fill" style="width: 99%; background: var(--green-d); transition: width 0.7s;"></div></div></div>
+        </div></div>
+      </div>
+      <div id="trading-orders" class="tab-panel">
+        <div class="tab-text"><h3>Advanced order types for every trader</h3><p>From basic market and limit orders to iceberg, GTT and basket orders for active traders. All order types available on web, mobile and EXE simultaneously.</p>
+        <ul class="check-list"><li>Market, limit, SL, SL-M orders</li><li>Iceberg orders — large order chunking</li><li>GTT (Good Till Triggered) — conditional orders</li><li>Basket orders — multi-stock single click</li><li>After-market orders (AMO)</li><li>Cover orders with embedded stop-loss</li></ul>
+        <a href="#demo" class="tab-cta">See all order types</a></div>
+        <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></div><div><div class="tv-title">Order types supported</div><div class="tv-sub">All platforms</div></div></div>
+        <div class="prog-rows">
+          <div><div class="prog-label"><span>Standard orders</span><span>Market + Limit + SL</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: var(--red); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>Advanced orders</span><span>Iceberg + GTT + Basket</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: var(--green-d); transition: width 0.7s;"></div></div></div>
+          <div><div class="prog-label"><span>Segment coverage</span><span>EQ + F&amp;O + CUR + COM</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: rgb(230, 126, 0); transition: width 0.7s;"></div></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section bg-off">
+    <div class="section-inner">
+      <div class="eyebrow"><div class="eyebrow-line"></div>Client proof</div>
+      <h2>15x user growth. 8+ years uptime. <span class="italic-red">Zero issues.</span></h2>
+      <p class="lead">AliceBlue, Zerodha, Mastertrust, HDFC Sky — all on Tradelab's trading platform.</p>
+      <div class="proof-card-grid">
+        <div class="proof-card" style="display:flex;flex-direction:column"><div class="proof-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="proof-q">"Tradelab platforms are reliable, stable and user friendly. We highly recommend Tradelab to any broking firm wanting products matching market standards."</p><div class="proof-person"><div class="proof-av">NJ</div><div><div class="proof-name">Nagarjun</div><div class="proof-role">CTO</div><div class="proof-co">AliceBlue</div></div></div></div>
+        <div class="proof-card" style="display:flex;flex-direction:column"><div class="proof-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="proof-q">"Fast and intuitive trading platforms. The team understands active trader requirements deeply."</p><div class="proof-person"><div class="proof-av">AN</div><div><div class="proof-name">Anoop Naidu</div><div class="proof-role">CTO</div><div class="proof-co">SASOnline</div></div></div></div>
+        <div class="proof-card" style="display:flex;flex-direction:column"><div class="proof-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="proof-q">"A technology team that can not only execute your ideas but also make them much better."</p><div class="proof-person"><div class="proof-av">NK</div><div><div class="proof-name">Nithin Kamath</div><div class="proof-role">Founder &amp; CEO</div><div class="proof-co">Zerodha</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end prod-trading -->
+
+<!-- ═══ KYC (condensed for brevity, same pattern) ═══ -->
+<div id="prod-kyc" class="product-section">
+  <div class="prod-hero"><div class="prod-hero-inner">
+    <div><div class="prod-badge"><span class="prod-badge-pill">KYC</span><span>Digital Onboarding</span></div>
+    <h1>KYC in under 2 minutes.<br><span class="italic-red">Fully automated. SEBI compliant.</span></h1>
+    <p style="font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:480px">Aadhaar eKYC, DigiLocker, Video KYC, PAN, IPV and nomination — all in one flow. Client is activated the moment KYC completes.</p>
+    <div class="prod-hero-ctas"><a href="#demo" class="btn-red">Watch 90-sec KYC demo →</a><a href="mailto:info@tradelab.in" class="btn-ghost">Talk to compliance team</a></div>
+    <div class="proof-bar">
+      <div class="proof-item"><div class="proof-val"><span class="red">&lt;2</span> min</div><div class="proof-label">End-to-end KYC</div></div>
+      <div class="proof-item"><div class="proof-val">SEBI</div><div class="proof-label">Compliant</div></div>
+      <div class="proof-item"><div class="proof-val">Zero</div><div class="proof-label">Manual intervention</div></div>
+    </div></div>
+    <div class="prod-hero-panel"><div class="panel-topbar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="panel-title">KYC Onboarding Flow</span><span class="panel-live">● Live</span></div>
+    <div class="dash-rows">
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--red)"></div><div class="dash-name">Aadhaar eKYC</div></div><div class="dash-stat">OTP-based, instant</div><div class="badge-live">Step 1</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#185FA5"></div><div class="dash-name">PAN Verification</div></div><div class="dash-stat">NSDL real-time</div><div class="badge-live">Step 2</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#E67E00"></div><div class="dash-name">Video KYC</div></div><div class="dash-stat">SEBI compliant</div><div class="badge-live">Step 3</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">Account Activated</div></div><div class="dash-stat">Auto RMS template</div><div class="badge-active">Done</div></div>
+    </div></div>
+  </div></div>
+  <div class="cap-tabs"><div class="cap-tabs-inner">
+    <div class="eyebrow"><div class="eyebrow-line"></div>Capabilities</div>
+    <h2>Every KYC step. <span class="italic-red">One seamless flow.</span></h2>
+    <p class="lead">The complete onboarding journey — from Aadhaar to demat account creation — in under 2 minutes.</p>
+    <div class="tab-pill-nav">
+      <button class="tab-pill active" onclick="switchTab('kyc','journey',this)">KYC Journey</button>
+      <button class="tab-pill" onclick="switchTab('kyc','compliance',this)">Compliance</button>
+      <button class="tab-pill" onclick="switchTab('kyc','automation',this)">Automation</button>
+    </div>
+    <div id="kyc-journey" class="tab-panel active">
+      <div class="tab-text"><h3>Complete digital KYC in a single mobile session</h3><p>Every step — Aadhaar, PAN, DigiLocker, Video KYC, bank account linking, IPV, and nomination — completed inside one app without leaving the flow.</p>
+      <ul class="check-list"><li>Aadhaar eKYC — OTP verification, auto-fills name/DOB/address</li><li>DigiLocker — digital document pull, no photo upload</li><li>Video KYC — live video with agent, SEBI compliant</li><li>PAN verification — NSDL real-time validation</li><li>Bank account linking — penny drop verification</li><li>Demat account auto-creation — NSDL/CDSL</li></ul>
+      <a href="#demo" class="tab-cta">Watch the KYC flow</a></div>
+      <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><div><div class="tv-title">KYC completion metrics</div><div class="tv-sub">HDFC Sky deployment</div></div></div>
+      <div class="prog-rows">
+        <div><div class="prog-label"><span>End-to-end time</span><span>&lt;2 minutes</span></div><div class="prog-track"><div class="prog-fill" style="width: 98%; background: var(--red); transition: width 0.7s;"></div></div></div>
+        <div><div class="prog-label"><span>Automation level</span><span>100%</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: var(--green-d); transition: width 0.7s;"></div></div></div>
+        <div><div class="prog-label"><span>SEBI compliance</span><span>Full coverage</span></div><div class="prog-track"><div class="prog-fill" style="width: 100%; background: rgb(230, 126, 0); transition: width 0.7s;"></div></div></div>
+      </div></div>
+    </div>
+    <div id="kyc-compliance" class="tab-panel">
+      <div class="tab-text"><h3>SEBI-compliant from day one</h3><p>Built to meet every current SEBI KYC directive. KRA registration, CKYC record creation, re-KYC workflows, and audit trails included.</p>
+      <ul class="check-list"><li>SEBI digital onboarding circular compliant</li><li>KRA record auto-upload on completion</li><li>CKYC via CERSAI integration</li><li>Re-KYC reminder and renewal workflow</li><li>Full audit trail — device, IP, timestamp logged</li><li>AES-256 at rest, TLS 1.3 in transit</li></ul>
+      <a href="#demo" class="tab-cta">Talk to compliance team</a></div>
+      <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><div><div class="tv-title">Compliance coverage</div><div class="tv-sub">SEBI + KRA + CKYC</div></div></div>
+      <div class="prog-rows">
+        <div><div class="prog-label"><span>SEBI directive coverage</span><span>100%</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--green-d)"></div></div></div>
+        <div><div class="prog-label"><span>KRA auto-upload</span><span>On completion</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--red)"></div></div></div>
+        <div><div class="prog-label"><span>Audit trail completeness</span><span>100%</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:#E67E00"></div></div></div>
+      </div></div>
+    </div>
+    <div id="kyc-automation" class="tab-panel">
+      <div class="tab-text"><h3>Zero manual intervention — fully API-driven</h3><p>KYC vendor calls the Tradelab API on completion. Client is created instantly. Default RMS template auto-assigned. Zero uploads or manual intervention required from the RMS team.</p>
+      <ul class="check-list"><li>API-triggered client creation on KYC completion</li><li>Instant account activation — no manual approval step</li><li>Default RMS template auto-assigned</li><li>Manual fallback — back-office file upload if needed</li><li>Real-time status webhook to your system</li><li>Zero manual effort for the RMS team</li></ul>
+      <a href="#demo" class="tab-cta">See the automation flow</a></div>
+      <div class="tab-visual"><div class="tv-header"><div class="tv-icon"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"></path></svg></div><div><div class="tv-title">Automation level</div><div class="tv-sub">Zero manual steps</div></div></div>
+      <div class="prog-rows">
+        <div><div class="prog-label"><span>Manual steps required</span><span>Zero</span></div><div class="prog-track"><div class="prog-fill" style="width:2%;background:var(--green-d)"></div></div></div>
+        <div><div class="prog-label"><span>Auto template assignment</span><span>100%</span></div><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--red)"></div></div></div>
+        <div><div class="prog-label"><span>Activation speed</span><span>Instant</span></div><div class="prog-track"><div class="prog-fill" style="width:99%;background:#E67E00"></div></div></div>
+      </div></div>
+    </div>
+  </div></div>
+</div><!-- end kyc -->
+
+<!-- ═══ EXCHANGE (condensed) ═══ -->
+<div id="prod-exchange" class="product-section">
+  <div class="prod-hero"><div class="prod-hero-inner">
+    <div><div class="prod-badge"><span class="prod-badge-pill">Exchange</span><span>Optre · Blitz</span></div>
+    <h1>Exchange-grade matching engine.<br><span class="italic-red">Battle-tested at a national exchange.</span></h1>
+    <p style="font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:480px">Nepal Stock Exchange runs on Tradelab's matching engine today. A Singapore crypto exchange runs Blitz 24/7. These are not pilots — they are national-scale operations.</p>
+    <div class="prod-hero-ctas"><a href="#demo" class="btn-red">Talk to the exchange team →</a><a href="mailto:info@tradelab.in" class="btn-ghost">See architecture</a></div>
+    <div class="proof-bar">
+      <div class="proof-item"><div class="proof-val">NEPSE</div><div class="proof-label">National exchange, live</div></div>
+      <div class="proof-item"><div class="proof-val">Sub-ms</div><div class="proof-label">Matching latency</div></div>
+      <div class="proof-item"><div class="proof-val">24/7</div><div class="proof-label">Crypto exchange live</div></div>
+    </div></div>
+    <div class="prod-hero-panel"><div class="panel-topbar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="panel-title">Exchange Infrastructure — Live</span><span class="panel-live">● Live</span></div>
+    <div class="dash-rows">
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--red)"></div><div class="dash-name">Optre Engine (Equities)</div></div><div class="dash-stat">NEPSE live</div><div class="badge-live">Live</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#F59E0B"></div><div class="dash-name">Blitz Engine (Crypto)</div></div><div class="dash-stat">Singapore live</div><div class="badge-live">Live 24/7</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#8B5CF6"></div><div class="dash-name">Clearing &amp; Settlement</div></div><div class="dash-stat">Built-in</div><div class="badge-active">Active</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">Regulatory Reporting</div></div><div class="dash-stat">Automated</div><div class="badge-active">Active</div></div>
+    </div></div>
+  </div></div>
+  <div class="section bg-off"><div class="section-inner">
+    <div class="eyebrow"><div class="eyebrow-line"></div>Live deployments</div>
+    <h2>National exchange proof. <span class="italic-red">Not vendor promises.</span></h2>
+    <p class="lead">Two live deployments proving the engine works at real scale — not benchmarks.</p>
+    <div class="feat-grid" style="grid-template-columns:1fr 1fr">
+      <div class="feat-card" data-n="01"><div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div><div class="feat-tag">Optre Engine</div><h3>Nepal Stock Exchange (NEPSE)</h3><p>National stock exchange of Nepal. Equities and index products. Running on Tradelab's Optre matching engine. Live in production with full regulatory reporting and settlement.</p><div class="feat-chips"><span class="chip">National exchange</span><span class="chip">Equities</span><span class="chip">Optre</span><span class="chip">Live</span></div></div>
+      <div class="feat-card" data-n="02"><div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div><div class="feat-tag">Blitz Engine</div><h3>Singapore Crypto Exchange</h3><p>Full crypto exchange operations on the Blitz engine. Live 24/7 in high-volatility market conditions. Order book management, matching, digital wallet integration, and settlement.</p><div class="feat-chips"><span class="chip">Crypto</span><span class="chip">24/7</span><span class="chip">Blitz</span><span class="chip">Singapore</span></div></div>
+    </div>
+  </div></div>
+</div><!-- end exchange -->
+
+<!-- ═══ CLOUD (condensed) ═══ -->
+<div id="prod-cloud" class="product-section">
+  <div class="prod-hero"><div class="prod-hero-inner">
+    <div><div class="prod-badge"><span class="prod-badge-pill">Cloud</span><span>Infrastructure &amp; Hosting</span></div>
+    <h1>Kubernetes-ready. Zero-downtime.<br><span class="italic-red">99.9% uptime SLA.</span></h1>
+    <p style="font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:480px">Enterprise-grade cloud infrastructure built specifically for trading workloads. AWS Mumbai, 3 Availability Zones, direct exchange connectivity, ISO 27001 certified.</p>
+    <div class="prod-hero-ctas"><a href="#demo" class="btn-red">See infrastructure overview →</a><a href="mailto:info@tradelab.in" class="btn-ghost">Talk to the team</a></div>
+    <div class="proof-bar">
+      <div class="proof-item"><div class="proof-val"><span class="red">99.9</span>%+</div><div class="proof-label">Uptime SLA</div></div>
+      <div class="proof-item"><div class="proof-val">3-AZ</div><div class="proof-label">High availability</div></div>
+      <div class="proof-item"><div class="proof-val">ISO 27001</div><div class="proof-label">Certified</div></div>
+    </div></div>
+    <div class="prod-hero-panel"><div class="panel-topbar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="panel-title">Cloud Infrastructure — Status</span><span class="panel-live">● All systems operational</span></div>
+    <div class="dash-metrics">
+      <div class="dash-metric"><div class="dm-val green">99.9%</div><div class="dm-label">Uptime</div></div>
+      <div class="dash-metric"><div class="dm-val red">3</div><div class="dm-label">AZs active</div></div>
+      <div class="dash-metric"><div class="dm-val" style="color:#E67E00">0</div><div class="dm-label">Active incidents</div></div>
+      <div class="dash-metric"><div class="dm-val">AWS</div><div class="dm-label">Mumbai</div></div>
+    </div>
+    <div class="dash-rows">
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">EKS Cluster AZ-1</div></div><div class="dash-stat">Master DB active</div><div class="badge-live">Active</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">EKS Cluster AZ-2</div></div><div class="dash-stat">Standby DB ready</div><div class="badge-live">Standby</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">AWS Direct Connect</div></div><div class="dash-stat">Exchange line redundant</div><div class="badge-live">Live</div></div>
+    </div></div>
+  </div></div>
+</div><!-- end cloud -->
+
+<!-- ═══ API (condensed) ═══ -->
+<div id="prod-api" class="product-section">
+  <div class="prod-hero"><div class="prod-hero-inner">
+    <div><div class="prod-badge"><span class="prod-badge-pill">API</span><span>REST · WebSocket · FIX</span></div>
+    <h1>REST, WebSocket and FIX.<br><span class="italic-red">Your engineers start on day one.</span></h1>
+    <p style="font-size:17px;color:var(--g500);line-height:1.75;font-weight:300;max-width:480px">Open APIs for every platform feature. OAuth 2.0 gateway, Postman-ready collections, and a sandbox environment. Integrates with exchanges, depositories, payment gateways, and core banking.</p>
+    <div class="prod-hero-ctas"><a href="#demo" class="btn-red">Get sandbox access →</a><a href="mailto:info@tradelab.in" class="btn-ghost">View API docs</a></div>
+    <div class="proof-bar">
+      <div class="proof-item"><div class="proof-val">REST · WS · FIX</div><div class="proof-label">Protocol support</div></div>
+      <div class="proof-item"><div class="proof-val">OAuth 2.0</div><div class="proof-label">Auth standard</div></div>
+      <div class="proof-item"><div class="proof-val">Postman</div><div class="proof-label">Ready day one</div></div>
+    </div></div>
+    <div class="prod-hero-panel"><div class="panel-topbar"><div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div><span class="panel-title">API Gateway — Live</span><span class="panel-live">● Live</span></div>
+    <div class="dash-rows">
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--red)"></div><div class="dash-name">REST API</div></div><div class="dash-stat">All features covered</div><div class="badge-live">Live</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#185FA5"></div><div class="dash-name">WebSocket (Octopus)</div></div><div class="dash-stat">Real-time tick data</div><div class="badge-live">Live</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:#8B5CF6"></div><div class="dash-name">FIX Protocol</div></div><div class="dash-stat">Exchange + CBS</div><div class="badge-live">Live</div></div>
+      <div class="dash-row"><div class="dash-row-left"><div class="dash-dot" style="background:var(--green)"></div><div class="dash-name">Sandbox</div></div><div class="dash-stat">Mock exchange ready</div><div class="badge-active">Available</div></div>
+    </div></div>
+  </div></div>
+</div><!-- end api -->
+
+<!-- ═══ SHARED CTA (always visible below active product) ═══ -->
+<div class="cta-section" id="demo">
+  <div class="cta-inner">
+    <div class="eyebrow" style="justify-content:center;color:rgba(201,28,28,.8)"><div class="eyebrow-line" style="background:rgba(201,28,28,.6)"></div>Get a Demo<div class="eyebrow-line" style="background:rgba(201,28,28,.6)"></div></div>
+    <h2>See Tradelab <span class="italic-red">in your stack</span></h2>
+    <p>30-minute technical demo. No slides. We walk through the actual product against your specific use case.</p>
+    <div class="cta-buttons">
+      <a href="mailto:info@tradelab.in" class="btn-red">Book a Demo →</a>
+      <a href="mailto:info@tradelab.in" class="btn-outline-light">Talk to Sales</a>
+    </div>
+    <div class="trust-chips">
+      <span class="trust-chip">Zerodha</span>
+      <span class="trust-chip">HDFC Sky</span>
+      <span class="trust-chip">AliceBlue</span>
+      <span class="trust-chip">NEPSE</span>
+      <span class="trust-chip">MasterTrust</span>
+      <span class="trust-chip">ISO 27001</span>
+      <span class="trust-chip">20+ Live clients</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/mnt/user-data/uploads/logo-01.png" alt="Tradelab">
+        <p>Building trading infrastructure for India's brokers, banks and exchanges since 2012. ISO 9001 &amp; ISO 27001 certified.</p>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul>
+        <li><a href="#">OMS &amp; Risk Management</a></li>
+        <li><a href="#">Trading Platform</a></li>
+        <li><a href="#">KYC &amp; Onboarding</a></li>
+        <li><a href="#">Exchange Infrastructure</a></li>
+        <li><a href="#">Cloud Services</a></li>
+        <li><a href="#">API &amp; Integrations</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Solutions</h4><ul>
+        <li><a href="#">For Brokers</a></li>
+        <li><a href="#">For Banks</a></li>
+        <li><a href="#">For Exchanges</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="#">About Tradelab</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">News &amp; Media</a></li>
+        <li><a href="mailto:info@tradelab.in">info@tradelab.in</a></li>
+        <li><a href="tel:+918088422700">+91 80884 22700</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Tradelab Technologies Pvt Ltd · CIN: U72200WB2012PTC184065 · Made in India</p>
+      <div class="f-certs"><span class="fcert">ISO 9001</span><span class="fcert">ISO 27001</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-cta" id="stickyCta" style="display: none;">
+  <p><strong>See Tradelab in your stack</strong> — 30-min technical demo, no slides.</p>
+  <div class="sticky-actions">
+    <button class="sb-g" onclick="window.location='mailto:info@tradelab.in'">Talk to Sales</button>
+    <button class="sb-w" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">Book a Demo →</button>
+  </div>
+</div>
+
+<script>
+// ── Product switcher ──────────────────────────────────────────
+function switchProduct(id, el) {
+  document.querySelectorAll('.product-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.pnav-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('prod-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.product-nav').offsetTop - 70, behavior: 'smooth' });
+}
+
+// ── Tab pill switcher (namespaced by product) ─────────────────
+function switchTab(product, tab, btn) {
+  const panel = document.getElementById('prod-' + product);
+  panel.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  panel.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById(product + '-' + tab);
+  if (target) target.classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Sticky CTA ────────────────────────────────────────────────
+const cta = document.getElementById('stickyCta');
+const nav = document.querySelector('nav');
+const obs = new IntersectionObserver(([e]) => {
+  cta.style.display = e.isIntersecting ? 'none' : 'flex';
+}, { threshold: 0 });
+obs.observe(nav);
+
+// ── Animate progress bars on scroll ──────────────────────────
+const progObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.transition = 'width .7s ease';
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.prog-fill').forEach(f => progObs.observe(f));
+</script>
+
+
+</body></html>
